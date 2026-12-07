@@ -15,10 +15,15 @@ public sealed class AnaliseEdital(ConcursosDb db, DownloadPublico download, Open
         await Exclusao.WaitAsync(ct);
         try
         {
-            url = string.IsNullOrWhiteSpace(url) ? concurso.UrlEdital : url.Trim();
+            url = string.IsNullOrWhiteSpace(url) ? null : url.Trim();
             if (url is not null && !ConcursoDados.PublicLink(url))
                 throw new InvalidDataException("Informe uma URL HTTP ou HTTPS válida.");
-            var edital = await Importar(concurso, arquivo, url, ct);
+            // Uma URL digitada solicita nova verificação. Formulário vazio usa a cópia já importada.
+            var edital = arquivo is null && url is null
+                ? await db.Editais.Where(e => e.ConcursoId == concurso.Id && (e.Url == null || e.Url == concurso.UrlEdital))
+                    .OrderByDescending(e => e.Id).FirstOrDefaultAsync(ct)
+                    ?? await Importar(concurso, null, concurso.UrlEdital, ct)
+                : await Importar(concurso, arquivo, url, ct);
             if (edital.DataAnalise is not null)
                 return "Este PDF já foi analisado. O resultado está nos editais importados.";
             if (!ai.Disponivel)
@@ -40,8 +45,7 @@ public sealed class AnaliseEdital(ConcursosDb db, DownloadPublico download, Open
     private async Task<Edital> Importar(Concurso concurso, IFormFile? arquivo, string? url, CancellationToken ct)
     {
         if (arquivo is null && string.IsNullOrWhiteSpace(url))
-            return await db.Editais.Where(e => e.ConcursoId == concurso.Id).OrderByDescending(e => e.Id)
-                .FirstOrDefaultAsync(ct) ?? throw new InvalidDataException("Anexe um PDF ou informe sua URL oficial.");
+            throw new InvalidDataException("Anexe um PDF ou informe sua URL oficial.");
 
         byte[] bytes;
         if (arquivo is not null)

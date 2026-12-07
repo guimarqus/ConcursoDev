@@ -79,6 +79,13 @@ function display(value, type) {
   return value;
 }
 
+function period(c) {
+  if (!c.dataInicioInscricao && !c.dataFimInscricao) return missing;
+  if (!c.dataInicioInscricao) return 'Até ' + display(c.dataFimInscricao, 'date');
+  if (!c.dataFimInscricao) return 'A partir de ' + display(c.dataInicioInscricao, 'date');
+  return display(c.dataInicioInscricao, 'date') + ' a ' + display(c.dataFimInscricao, 'date');
+}
+
 async function api(path, options) {
   const response = await fetch('/api/' + path, options);
   const data = await response.json().catch(() => ({}));
@@ -111,7 +118,12 @@ function card(c) {
   const link = anchor(c.cargo, '#concurso/' + c.id);
   return group('article', 'opportunity',
     group('div', '', group('h3', '', link), el('p', c.orgao + ' · ' + display(c.localizacao), 'muted'),
-      el('small', c.nome + (stale(c) ? ' · Verificação pendente' : ''))),
+      el('small', c.nome + (stale(c) ? ' · Verificação pendente' : '')),
+      group('ul', 'card-facts', ...[
+        ['Remuneração', display(c.remuneracao, 'money')],
+        ['Vagas', display(c.vagas)],
+        ['Inscrições', period(c)]
+      ].map(([label, value]) => group('li', '', el('span', label, 'muted'), el('strong', value))))),
     group('div', 'actions', badge(c.situacao),
       button(c.favorito ? '★ Remover' : '☆ Favoritar', () => favorite(c), 'ghost')));
 }
@@ -209,20 +221,29 @@ async function detail(root, id, token) {
     group('div', '', el('h1', c.cargo), el('p', c.orgao + ' · ' + c.nome, 'muted')), group('div', 'actions',
       badge(c.situacao), button('Editar', () => openEditor(c), 'ghost'),
       button(c.favorito ? '★ Remover favorito' : '☆ Favoritar', () => favorite(c), 'ghost'))));
-  const info = fields.filter(([key, , type]) => !['orgao', 'nome', 'cargo', 'situacao'].includes(key) && !['url', 'textarea'].includes(type));
-  info.push(['atualizadoEm', 'Última alteração', 'stamp'], ['verificadoEm', 'Última verificação', 'stamp']);
+  const info = fields.filter(([key, , type]) =>
+    !['orgao', 'nome', 'cargo', 'situacao', 'dataInicioInscricao', 'dataFimInscricao'].includes(key) &&
+    !['url', 'textarea'].includes(type));
+  info.push(['atualizadoEm', 'Última atualização dos dados', 'stamp'], ['verificadoEm', 'Última verificação', 'stamp']);
   root.append(group('section', 'panel', el('h2', 'Informações do concurso'),
-    group('dl', 'details', ...info.map(([key, label, type]) => group('div', '', el('dt', label), el('dd', display(c[key], type))))),
+    group('dl', 'details', group('div', '', el('dt', 'Período de inscrição'), el('dd', period(c))),
+      ...info.map(([key, label, type]) => group('div', '', el('dt', label), el('dd', display(c[key], type))))),
     el('p', stale(c) ? 'Verificação pendente ou há mais de três dias.' : 'Verificado nos últimos três dias.', 'muted')));
 
-  const links = group('div', 'link-list');
+  const official = group('div', 'link-list action-links');
+  const study = group('div', 'link-list action-links');
   const defaults = { urlQConcursos: 'https://www.qconcursos.com/', urlEstrategia: 'https://concursos.estrategia.com/' };
   for (const [key, label, type] of fields) {
     if (type !== 'url') continue;
     const href = c[key] || defaults[key];
-    links.append(href ? anchor(label + ' ↗', href, true) : el('span', label + ' · ' + missing, 'muted'));
+    const target = defaults[key] || key === 'urlProvas' ? study : official;
+    const caption = key === 'urlOficial' ? 'Fonte oficial' : label;
+    const link = href ? anchor(caption + ' ↗', href, true) : el('span', caption + ' · ' + missing, 'muted');
+    if (!c[key] && defaults[key]) link.append(el('small', 'Página inicial', 'muted'));
+    target.append(link);
   }
-  root.append(group('section', 'section panel', el('h2', 'Links oficiais e de estudo'), links));
+  root.append(group('section', 'section panel', el('h2', 'Links oficiais'), official),
+    group('section', 'section panel', el('h2', 'Estudo'), study));
   if (c.fontes) {
     const sources = c.fontes.split('\n').filter(Boolean);
     root.append(group('details', 'section panel', el('summary', 'Fontes consultadas'),
@@ -252,7 +273,7 @@ async function detail(root, id, token) {
     finally { submit.disabled = false; }
   };
   const imported = group('section', 'section panel', el('h2', 'Importar edital'),
-    el('p', 'Envie o PDF ou informe sua URL oficial. Se os campos estiverem vazios, será usado o link do edital cadastrado ou o último PDF importado.', 'muted'), form);
+    el('p', 'Use o formulário vazio para analisar a cópia já importada ou buscar o edital cadastrado. Informe a URL para verificar se o PDF mudou na origem.', 'muted'), form);
   for (const edital of editais) {
     imported.append(group('details', 'section', el('summary', edital.nome + ' · ' +
       (edital.dataAnalise ? display(edital.dataAnalise, 'stamp') : 'Análise pendente')),

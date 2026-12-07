@@ -7,7 +7,8 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddUserSecrets<Program>(optional: true);
 builder.Configuration.AddEnvironmentVariables();
-builder.WebHost.UseUrls("http://localhost:5137");
+var portaLocal = builder.Configuration.GetValue("PortaLocal", 5137);
+builder.WebHost.UseUrls($"http://localhost:{portaLocal}");
 builder.Services.AddDbContext<ConcursosDb>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Concursos")));
 builder.Services.AddControllers().AddJsonOptions(options =>

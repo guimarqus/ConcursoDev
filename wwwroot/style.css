@@ -66,6 +66,8 @@ textarea { min-height: 6rem; resize: vertical; }
 .opportunity { display: grid; grid-template-columns: 1fr auto; gap: .7rem; align-items: center; }
 .opportunity h3 a { color: var(--text); }
 .opportunity p { margin-top: .2rem; }
+.card-facts { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; list-style: none; margin: .7rem 0 0; padding: 0; }
+.card-facts li { display: grid; gap: .1rem; font-size: .85rem; }
 .badge { display: inline-block; padding: .26rem .6rem; border-radius: 99px; font-size: .8rem; font-weight: 700; background: var(--tint); color: var(--blue); }
 [data-status="InscricoesAbertas"] { background: #d9f8e9; color: #086044; }
 [data-status="Previsto"] { background: #eee5ff; color: #59319a; }
@@ -80,6 +82,10 @@ textarea { min-height: 6rem; resize: vertical; }
 dt { color: var(--muted); font-size: .88rem; }
 dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
 .link-list { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: .75rem; }
+.action-links { gap: .55rem; }
+.action-links > * { display: grid; align-content: center; padding: .55rem .7rem; border-radius: 8px; border: 1px solid var(--line); }
+.action-links > a { background: var(--tint); font-weight: 650; }
+.action-links small { font-weight: 400; }
 .text { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .55rem; }
 details section { margin-top: .8rem; }
 summary { cursor: pointer; }
