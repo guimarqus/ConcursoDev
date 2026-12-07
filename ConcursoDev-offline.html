@@ -1,0 +1,295 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConcursoDev | Relatório offline</title>
+<style>
+:root { color-scheme: light dark; font: 16px/1.55 system-ui, sans-serif; --line: color-mix(in srgb, CanvasText 18%, Canvas); --accent: light-dark(#1657b9, #a8cbff); }
+body { background: Canvas; color: CanvasText; max-width: 960px; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+h1, h2, h3, p { margin: 0 0 .75rem; }
+a { color: var(--accent); }
+nav, .links { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1rem; }
+button, .file { font: inherit; color: CanvasText; background: Canvas; border: 1px solid var(--line); border-radius: .5rem; padding: .55rem .8rem; cursor: pointer; }
+.primary { color: white; background: #164da7; border-color: #164da7; }
+button:focus-visible, a:focus-visible, label:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+article, form { border: 1px solid var(--line); border-radius: .8rem; padding: 1rem; margin-block: .85rem; }
+article header { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+.badge { color: var(--accent); font-weight: 650; }
+summary { cursor: pointer; }
+dl, .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: .65rem 1rem; }
+dt { font-size: .9rem; }
+dd { margin: 0; font-weight: 550; overflow-wrap: anywhere; }
+label { display: grid; gap: .3rem; }
+input, select, textarea { font: inherit; min-width: 0; border: 1px solid var(--line); border-radius: .45rem; padding: .35rem .5rem; }
+textarea { min-height: 5rem; }
+.wide { grid-column: 1 / -1; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.offscreen { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+@media print {
+  nav, button, form, #mensagem { display: none !important; }
+  article { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>ConcursoDev</h1>
+  <p>Relatório offline de concursos de TI em Rondônia</p>
+  <p id="origem"></p>
+</header>
+<nav aria-label="Gerenciar lista">
+  <button type="button" id="novo" class="primary">Cadastrar edital</button>
+  <button type="button" id="exportar">Baixar lista (.json)</button>
+  <label class="file">Importar lista (.json)<input id="importar" class="offscreen" type="file" accept=".json,application/json"></label>
+  <button type="button" id="imprimir">Imprimir / salvar PDF</button>
+</nav>
+<p id="mensagem" role="status"></p>
+<form id="editor" hidden>
+  <h2 id="tituloEditor"></h2>
+  <div class="fields" id="campos"></div>
+  <nav aria-label="Editar cadastro">
+    <button class="primary" type="submit">Salvar edital</button>
+    <button type="button" id="cancelar">Cancelar</button>
+  </nav>
+</form>
+<main id="lista" aria-label="Concursos cadastrados"></main>
+<script id="dados" type="application/json">{"data":"07/12/2026","concursos":[{"Id":3,"Favorito":0,"CriadoEm":"2026-12-07 23:25:52.188","AtualizadoEm":"2026-12-07 23:25:52.188","VerificadoEm":"2026-12-07 23:25:52.188","FonteChave":null,"Fontes":"https://www.portovelho.ro.gov.br/ipam/noticias/58748\nhttps://portal.ibade.selecao.site/edital/ver/130\nhttps://ibade.selecao.site/arquivo.php?file=edital%2F1%2F130%2F3a6a4be6ab31f83004a20d3ac25b3e90.pdf\nhttps://www.suato.com.br/arom/materia/edital-de-concurso-publico-n-001-2026-ipam-ro-28-de-outubro-de-2026-atualizado-conforme-retificacao-n-01-555059","Identidade":"ipam|edital no 001 2026 concurso publico do ipam de porto velho|analista autarquico tecnologia da informacao","Orgao":"IPAM","Nome":"Edital nº 001/2026 – Concurso Público do IPAM de Porto Velho","Cargo":"Analista Autárquico – Tecnologia da Informação","Remuneracao":"5000.00","Vagas":1,"CadastroReserva":true,"Escolaridade":"Nível superior","FormacaoExigida":"Graduação em TI ou graduação em qualquer área com especialização em TI de pelo menos 360 horas, em instituição reconhecida pelo MEC.","Jornada":"40 horas semanais","Localizacao":"Porto Velho - RO","Banca":"IBADE","Situacao":4,"DataInicioInscricao":"2026-11-03","DataFimInscricao":"2026-12-16","ValorInscricao":"140.00","DataProva":"2027-02-28","UrlOficial":"https://www.portovelho.ro.gov.br/ipam/noticias/58748","UrlEdital":"https://ibade.selecao.site/arquivo.php?file=edital%2F1%2F130%2F3a6a4be6ab31f83004a20d3ac25b3e90.pdf","UrlInscricao":"https://candidato.ibade.selecao.site/inscricao/6efa47b1fb7a803aaa12fa0cdfafc73c","UrlQConcursos":"https://www.qconcursos.com/vagas/concurso-ipam-de-porto-velho-ro-analista-tecnologia-da-informacao-195564","UrlEstrategia":"https://concursos.estrategia.com/concurso/ipam-porto-velho-ro/","UrlBanca":"https://portal.ibade.selecao.site/edital/ver/130","UrlProvas":null,"ResumoEdital":"Cargo A13. A Retificação nº 01 informa 1 vaga imediata e 1 em cadastro de reserva. Provas objetiva e discursiva previstas para 28/02/2027. O cronograma também prevê prova de títulos. Inscrições prorrogadas até 16/12/2026, às 23h59 de Rondônia.","ConteudoProgramatico":"Português, raciocínio lógico e matemática, direito administrativo, constitucional e previdenciário, administração pública, governança e ética, legislação institucional e conhecimentos específicos de TI. Entre os tópicos de TI estão redes e contratação de soluções de TIC. Consulte o Anexo III."},{"Id":4,"Favorito":0,"CriadoEm":"2026-12-07 23:25:52.188","AtualizadoEm":"2026-12-07 23:25:52.188","VerificadoEm":"2026-12-07 23:25:52.188","FonteChave":null,"Fontes":"https://www.portovelho.ro.gov.br/ipam/noticias/58748\nhttps://portal.ibade.selecao.site/edital/ver/130\nhttps://ibade.selecao.site/arquivo.php?file=edital%2F1%2F130%2F3a6a4be6ab31f83004a20d3ac25b3e90.pdf\nhttps://www.suato.com.br/arom/materia/edital-de-concurso-publico-n-001-2026-ipam-ro-28-de-outubro-de-2026-atualizado-conforme-retificacao-n-01-555059","Identidade":"ipam|edital no 001 2026 concurso publico do ipam de porto velho|tecnico autarquico informatica","Orgao":"IPAM","Nome":"Edital nº 001/2026 – Concurso Público do IPAM de Porto Velho","Cargo":"Técnico Autárquico – Informática","Remuneracao":"3000.00","Vagas":1,"CadastroReserva":true,"Escolaridade":"Nível médio","FormacaoExigida":"Conclusão do ensino médio ou curso técnico equivalente em instituição reconhecida pelo MEC.","Jornada":"40 horas semanais","Localizacao":"Porto Velho - RO","Banca":"IBADE","Situacao":4,"DataInicioInscricao":"2026-11-03","DataFimInscricao":"2026-12-16","ValorInscricao":"105.00","DataProva":"2027-02-21","UrlOficial":"https://www.portovelho.ro.gov.br/ipam/noticias/58748","UrlEdital":"https://ibade.selecao.site/arquivo.php?file=edital%2F1%2F130%2F3a6a4be6ab31f83004a20d3ac25b3e90.pdf","UrlInscricao":"https://candidato.ibade.selecao.site/inscricao/6efa47b1fb7a803aaa12fa0cdfafc73c","UrlQConcursos":null,"UrlEstrategia":"https://concursos.estrategia.com/concurso/ipam-porto-velho-ro/","UrlBanca":"https://portal.ibade.selecao.site/edital/ver/130","UrlProvas":null,"ResumoEdital":"Cargo T02. A Retificação nº 01 informa 1 vaga imediata e 3 em cadastro de reserva. Prova objetiva prevista para 21/02/2027. Inscrições prorrogadas até 16/12/2026, às 23h59 de Rondônia.","ConteudoProgramatico":"Português, raciocínio lógico e matemática, administração pública, atendimento e ética, legislação institucional e conhecimentos de informática. A parte específica cobre hardware, sistemas operacionais, redes, segurança, backup, suporte ao usuário, ferramentas de escritório, virtualização, nuvem e fundamentos de SQL. Consulte o Anexo III."},{"Id":1,"Favorito":0,"CriadoEm":"2026-12-07 21:24:47.2338885","AtualizadoEm":"2026-12-07 21:24:47.8145267","VerificadoEm":"2026-12-07 21:24:47.2338885","FonteChave":"IFRO:1318:analista de tecnologia da informacao","Fontes":"https://selecao.ifro.edu.br/tecnico-administrativo\nhttps://selecao.ifro.edu.br/tecnico-administrativo/1318-edital-n-21-2024-concurso-publico-para-tecnico-administrativos-em-educacao-tae\nhttps://selecao.ifro.edu.br/component/phocadownload/category/1638-concurso-publico-tae-2024?download=19075%3Aedital-n-21-2024-extrato-da-publicacao-no-dou","Identidade":"ifro|edital no 21 2024 concurso publico para tecnico administrativos em educacao tae|analista de tecnologia da informacao","Orgao":"IFRO","Nome":"Edital nº 21/2024 - Concurso Público para Técnico-Administrativos em Educação – TAE","Cargo":"Analista de Tecnologia da Informação","Remuneracao":null,"Vagas":null,"CadastroReserva":null,"Escolaridade":null,"FormacaoExigida":null,"Jornada":null,"Localizacao":"Rondônia","Banca":null,"Situacao":6,"DataInicioInscricao":null,"DataFimInscricao":null,"ValorInscricao":null,"DataProva":null,"UrlOficial":"https://selecao.ifro.edu.br/tecnico-administrativo/1318-edital-n-21-2024-concurso-publico-para-tecnico-administrativos-em-educacao-tae","UrlEdital":"https://selecao.ifro.edu.br/component/phocadownload/category/1638-concurso-publico-tae-2024?download=19075%3Aedital-n-21-2024-extrato-da-publicacao-no-dou","UrlInscricao":null,"UrlQConcursos":null,"UrlEstrategia":null,"UrlBanca":null,"UrlProvas":null,"ResumoEdital":null,"ConteudoProgramatico":null},{"Id":2,"Favorito":0,"CriadoEm":"2026-12-07 21:24:47.2338885","AtualizadoEm":"2026-12-07 21:24:47.8211319","VerificadoEm":"2026-12-07 21:24:47.2338885","FonteChave":"IFRO:1318:tecnico em laboratorio informatica","Fontes":"https://selecao.ifro.edu.br/tecnico-administrativo\nhttps://selecao.ifro.edu.br/tecnico-administrativo/1318-edital-n-21-2024-concurso-publico-para-tecnico-administrativos-em-educacao-tae\nhttps://selecao.ifro.edu.br/component/phocadownload/category/1638-concurso-publico-tae-2024?download=19075%3Aedital-n-21-2024-extrato-da-publicacao-no-dou","Identidade":"ifro|edital no 21 2024 concurso publico para tecnico administrativos em educacao tae|tecnico em laboratorio informatica","Orgao":"IFRO","Nome":"Edital nº 21/2024 - Concurso Público para Técnico-Administrativos em Educação – TAE","Cargo":"Técnico em Laboratório – Informática","Remuneracao":null,"Vagas":null,"CadastroReserva":null,"Escolaridade":null,"FormacaoExigida":null,"Jornada":null,"Localizacao":"Rondônia","Banca":null,"Situacao":6,"DataInicioInscricao":null,"DataFimInscricao":null,"ValorInscricao":null,"DataProva":null,"UrlOficial":"https://selecao.ifro.edu.br/tecnico-administrativo/1318-edital-n-21-2024-concurso-publico-para-tecnico-administrativos-em-educacao-tae","UrlEdital":"https://selecao.ifro.edu.br/component/phocadownload/category/1638-concurso-publico-tae-2024?download=19075%3Aedital-n-21-2024-extrato-da-publicacao-no-dou","UrlInscricao":null,"UrlQConcursos":null,"UrlEstrategia":null,"UrlBanca":null,"UrlProvas":null,"ResumoEdital":null,"ConteudoProgramatico":null}]}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const situacoes = ['Previsto', 'Autorizado', 'Banca definida', 'Edital publicado', 'Inscrições abertas',
+  'Inscrições encerradas', 'Finalizado', 'Suspenso', 'Cancelado'];
+const campos = [
+  ['Orgao', 'Órgão', 'text', true], ['Nome', 'Edital ou concurso', 'text', true],
+  ['Cargo', 'Cargo', 'text', true], ['Situacao', 'Situação', 'status'],
+  ['Localizacao', 'Localização'], ['Banca', 'Banca'], ['Remuneracao', 'Remuneração (R$)', 'money'],
+  ['Vagas', 'Vagas imediatas', 'number'], ['CadastroReserva', 'Cadastro de reserva', 'boolean'],
+  ['Escolaridade', 'Escolaridade'], ['FormacaoExigida', 'Formação exigida'], ['Jornada', 'Jornada'],
+  ['DataInicioInscricao', 'Início das inscrições', 'date'], ['DataFimInscricao', 'Fim das inscrições', 'date'],
+  ['ValorInscricao', 'Taxa (R$)', 'money'], ['DataProva', 'Data prevista da prova', 'date'],
+  ['UrlOficial', 'Fonte oficial', 'url'], ['UrlEdital', 'Edital oficial', 'url'],
+  ['UrlInscricao', 'Inscrição', 'url'], ['UrlBanca', 'Página da banca', 'url'],
+  ['UrlQConcursos', 'Qconcursos', 'url'], ['UrlEstrategia', 'Estratégia Concursos', 'url'],
+  ['ResumoEdital', 'Resumo do edital', 'textarea'], ['ConteudoProgramatico', 'Conteúdo programático', 'textarea']
+];
+const chave = 'concurso-dev-relatorio-v1';
+const dados = JSON.parse($('dados').textContent);
+let lista = dados.concursos;
+let editando = -1;
+const reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const dia = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Porto_Velho', year:'numeric', month:'2-digit', day:'2-digit' });
+const fonte = (row) => ['Orgao','Nome','Cargo'].map(k => row[k].normalize('NFKD')
+  .replace(/\p{M}/gu, '').trim().toLocaleLowerCase('pt-BR').replace(/[^\p{L}\p{N}]+/gu, ' ')).join('|');
+
+function limpar(row) {
+  const dados = {};
+  for (const [key, , type = 'text', required] of campos) {
+    const value = row?.[key];
+    if (type === 'status') {
+      if (!Number.isInteger(value) || !situacoes[value]) throw new Error('Situação inválida.');
+      dados[key] = value;
+    } else if (type === 'boolean') {
+      dados[key] = typeof value === 'boolean' ? value : null;
+    } else {
+      if (typeof value !== 'string' && typeof value !== 'number') {
+        if (required) throw new Error('Preencha órgão, edital e cargo.');
+        continue;
+      }
+      const texto = String(value).trim();
+      if (required && !texto) throw new Error('Preencha órgão, edital e cargo.');
+      if (!texto) continue;
+      if (type === 'url' && !linkSeguro(texto)) throw new Error('Use links HTTP ou HTTPS válidos.');
+      if (type === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(texto)) throw new Error('Data inválida.');
+      if (['money','number'].includes(type) && (!Number.isFinite(Number(texto)) || Number(texto) < 0))
+        throw new Error('Informe um valor numérico a partir de zero.');
+      dados[key] = texto;
+    }
+  }
+  if (dados.DataInicioInscricao && dados.DataFimInscricao && dados.DataInicioInscricao > dados.DataFimInscricao)
+    throw new Error('O término deve ser igual ou posterior ao início da inscrição.');
+  dados.VerificadoEm = typeof row.VerificadoEm === 'string' ? row.VerificadoEm : null;
+  dados.AtualizadoEm = typeof row.AtualizadoEm === 'string' ? row.AtualizadoEm : null;
+  dados.Fontes = typeof row.Fontes === 'string' ? row.Fontes : null;
+  return dados;
+}
+
+try {
+  const saved = localStorage.getItem(chave);
+  if (saved) lista = JSON.parse(saved).map(limpar);
+} catch {
+  $('mensagem').textContent = 'O armazenamento do navegador está indisponível. Use Baixar lista para guardar as alterações.';
+}
+$('origem').textContent = 'Dados iniciais verificados em ' + dados.data + '. As alterações desta lista ficam neste navegador.';
+
+function no(tag, texto) {
+  const node = document.createElement(tag);
+  if (texto != null) node.textContent = texto;
+  return node;
+}
+function linkSeguro(value) {
+  try { return ['http:', 'https:'].includes(new URL(value).protocol); }
+  catch { return false; }
+}
+function link(label, url) {
+  const a = no('a', label + ' ↗');
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+function mostrar(value, type) {
+  if (value == null || value === '') return 'Não informado';
+  if (type === 'money') return reais.format(Number(value));
+  if (type === 'date') return value.slice(0,10).split('-').reverse().join('/');
+  if (type === 'boolean') return value ? 'Sim' : 'Não';
+  return value;
+}
+function render() {
+  $('lista').replaceChildren();
+  for (const [i, row] of lista.entries()) {
+    const bloco = no('article');
+    const head = no('header');
+    const title = no('div');
+    title.append(no('h2', row.Cargo), no('p', row.Orgao + ' · ' + row.Nome));
+    const editar = no('button', 'Editar');
+    editar.onclick = () => abrir(i);
+    head.append(title, editar);
+    const atrasado = row.Situacao === 4 && row.DataFimInscricao && row.DataFimInscricao < dia.format(new Date());
+    const badge = no('p', atrasado ? 'Prazo registrado encerrado. Confira a banca.' : situacoes[row.Situacao]);
+    badge.className = 'badge';
+    const itens = no('dl');
+    for (const [k, label, type] of [...campos, ['VerificadoEm','Última verificação','date'], ['AtualizadoEm','Última atualização','date']]) {
+      if (['Orgao','Nome','Cargo','Situacao'].includes(k) || ['url','textarea'].includes(type)) continue;
+      const item = no('div');
+      item.append(no('dt', label), no('dd', mostrar(row[k], type)));
+      itens.append(item);
+    }
+    const links = no('div');
+    links.className = 'links';
+    for (const [k,label,type] of campos) {
+      if (type === 'url' && linkSeguro(row[k])) links.append(link(label,row[k]));
+    }
+    const detalhes = no('details');
+    detalhes.append(no('summary', 'Resumo e conteúdo programático'));
+    for (const [k,label,type] of campos) {
+      if (type !== 'textarea') continue;
+      const p = no('p', mostrar(row[k], type));
+      p.className = 'text';
+      detalhes.append(no('h3', label), p);
+    }
+    const fontes = (row.Fontes || '').split('\n').filter(linkSeguro);
+    if (fontes.length) {
+      const section = no('details');
+      section.append(no('summary', 'Fontes consultadas'));
+      const ul = no('ul');
+      for (const url of fontes) {
+        const li = no('li');
+        li.append(link(new URL(url).hostname, url));
+        ul.append(li);
+      }
+      section.append(ul);
+      detalhes.append(section);
+    }
+    bloco.append(head,badge,itens,links,detalhes);
+    $('lista').append(bloco);
+  }
+}
+function gravar(mensagem) {
+  try { localStorage.setItem(chave, JSON.stringify(lista)); }
+  catch { mensagem += ' Use Baixar lista para guardar suas alterações.'; }
+  $('mensagem').textContent = mensagem;
+  render();
+}
+function abrir(i) {
+  editando = i;
+  const row = lista[i] || {};
+  $('tituloEditor').textContent = i < 0 ? 'Cadastrar edital' : 'Editar edital';
+  $('campos').replaceChildren();
+  for (const [key, label, type = 'text', required] of campos) {
+    let input;
+    if (['status','boolean'].includes(type)) {
+      input = no('select');
+      const choices = type === 'status' ? situacoes.map((s,n) => [String(n),s])
+        : [['','Não informado'],['true','Sim'],['false','Não']];
+      for (const [v, text] of choices) {
+        const option = no('option', text);
+        option.value = v;
+        input.append(option);
+      }
+    } else if (type === 'textarea') input = no('textarea');
+    else {
+      input = no('input');
+      input.type = type === 'money' ? 'number' : type;
+      if (['number','money'].includes(type)) input.min = 0;
+      if (type === 'money') input.step = '0.01';
+    }
+    input.name = key;
+    input.value = row[key] ?? (type === 'status' ? '3' : '');
+    input.required = Boolean(required);
+    const wrapper = no('label', label);
+    if (type === 'textarea') wrapper.className = 'wide';
+    wrapper.append(input);
+    $('campos').append(wrapper);
+  }
+  $('editor').hidden = false;
+  $('editor').scrollIntoView({block:'start'});
+  $('editor').elements.namedItem('Orgao').focus();
+}
+$('novo').onclick = () => abrir(-1);
+$('cancelar').onclick = () => { $('editor').hidden = true; };
+$('editor').onsubmit = event => {
+  event.preventDefault();
+  const row = { ...lista[editando], ...Object.fromEntries(new FormData(event.target)), AtualizadoEm: new Date().toISOString() };
+  row.Situacao = Number(row.Situacao);
+  row.CadastroReserva = row.CadastroReserva === '' ? null : row.CadastroReserva === 'true';
+  try {
+    const novo = limpar(row);
+    if (lista.some((item, i) => i !== editando && fonte(item) === fonte(novo)))
+      throw new Error('Já existe um cadastro para este órgão, edital e cargo.');
+    if (editando < 0) lista.push(novo);
+    else lista[editando] = novo;
+    $('editor').hidden = true;
+    gravar('Edital salvo.');
+  } catch (error) { $('mensagem').textContent = error.message; }
+};
+$('exportar').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ concursos: lista }, null, 2)], {type:'application/json'}));
+  const a = no('a');
+  a.href = url;
+  a.download = 'ConcursoDev-lista.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+$('importar').onchange = async event => {
+  const entrada = event.target.files[0];
+  if (!entrada) return;
+  try {
+    if (entrada.size > 2 * 1024 * 1024) throw new Error('O arquivo deve ter até 2 MB.');
+    const json = JSON.parse(await entrada.text());
+    const rows = Array.isArray(json) ? json : json?.concursos;
+    if (!Array.isArray(rows)) throw new Error('Selecione uma lista JSON exportada pelo relatório.');
+    const novos = rows.map(limpar);
+    const indices = new Map(lista.map((row, i) => [fonte(row), i]));
+    for (const row of novos) {
+      const key = fonte(row);
+      if (indices.has(key)) lista[indices.get(key)] = row;
+      else {
+        indices.set(key, lista.length);
+        lista.push(row);
+      }
+    }
+    gravar(novos.length + ' cadastro(s) importado(s). Registros correspondentes foram atualizados.');
+  } catch (error) { $('mensagem').textContent = 'Falha na importação. ' + error.message; }
+  finally { event.target.value = ''; }
+};
+$('imprimir').onclick = () => {
+  const fechados = [...$('lista').querySelectorAll('details:not([open])')];
+  for (const item of fechados) item.open = true;
+  window.addEventListener('afterprint', () => fechados.forEach(item => { item.open = false; }), { once: true });
+  window.print();
+};
+render();
+</script>
+</body>
+</html>
