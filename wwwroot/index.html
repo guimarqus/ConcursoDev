@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ConcursoDev</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell bar">
+      <a class="brand" href="#dashboard"><span aria-hidden="true">⌘</span> Concurso<span class="blue">Dev</span></a>
+      <nav aria-label="Menu principal">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#concursos">Concursos</a>
+        <a href="#favoritos">Favoritos</a>
+      </nav>
+      <button id="tema" class="ghost theme" type="button">Tema escuro</button>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <div id="message" role="status" hidden></div>
+    <div id="view"></div>
+  </main>
+  <dialog id="editor">
+    <form id="form">
+      <header class="row"><h2 id="editorTitle">Concurso</h2><button type="button" class="ghost" id="fechar">Fechar</button></header>
+      <div id="fields" class="form-grid"></div>
+      <p id="formError" role="alert" hidden></p>
+      <footer><button type="submit">Salvar concurso</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
